@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShineAndGo — Detailing Automobile à Domicile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   RESET & VARIABLES
+   ══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#c9a84c;--gold-light:#e0c76a;--gold-dark:#a07a28;
+  --bg:#060609;--bg2:#0c0c12;--bg-card:rgba(255,255,255,.025);
+  --text:#e4e0d8;--text-muted:#807c74;--text-dim:#5a5750;
+  --radius:20px;--max-w:1180px;
+  --font-display:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Outfit',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ══════════════════════════════════════════
+   GRAIN OVERLAY
+   ══════════════════════════════════════════ */
+body::after{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.28;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size:150px;
+}
+
+/* ══════════════════════════════════════════
+   UTILITY
+   ══════════════════════════════════════════ */
+.container{max-width:var(--max-w);margin:0 auto;padding:0 24px}
+.serif{font-family:var(--font-display)}
+.gold{color:var(--gold)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* ── Reveal on scroll ── */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-60px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(60px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ══════════════════════════════════════════
+   NAVBAR
+   ══════════════════════════════════════════ */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  transition:background .5s,backdrop-filter .5s,border-color .5s;
+  border-bottom:1px solid transparent;
+}
+.navbar.scrolled{
+  background:rgba(6,6,9,.88);backdrop-filter:blur(24px) saturate(1.5);
+  border-color:rgba(201,168,76,.1);
+}
+.navbar-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:68px;max-width:var(--max-w);margin:0 auto;padding:0 24px;
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:16px;color:var(--bg);
+}
+.logo-text{font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:.5px}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{font-size:13px;font-weight:500;color:var(--text-muted);letter-spacing:.4px;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.btn-gold{
+  display:inline-block;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--bg);padding:11px 28px;border-radius:60px;
+  font-weight:600;font-size:13px;letter-spacing:.3px;border:none;cursor:pointer;
+  transition:transform .3s,box-shadow .3s;
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,168,76,.3)}
+.btn-gold::after{
+  content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);
+  transition:left .55s ease;
+}
+.btn-gold:hover::after{left:120%}
+.btn-outline{
+  display:inline-block;padding:11px 28px;border-radius:60px;
+  border:1.5px solid rgba(201,168,76,.35);color:var(--gold);
+  font-weight:500;font-size:13px;cursor:pointer;background:transparent;
+  transition:all .3s;letter-spacing:.3px;
+}
+.btn-outline:hover{background:rgba(201,168,76,.08);border-color:var(--gold)}
+
+/* ══════════════════════════════════════════
+   SCROLL-EXPAND HERO  (from ScrollExpandMedia)
+   ══════════════════════════════════════════ */
+#hero{
+  position:relative;height:100vh;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:var(--bg);
+}
+#hero-bg{
+  position:absolute;inset:0;z-index:0;transition:opacity .15s;
+  background:url('https://images.unsplash.com/photo-1507136566006-cfc505b114fc?w=1920&q=80') center/cover no-repeat;
+}
+#hero-bg::after{content:'';position:absolute;inset:0;background:rgba(6,6,9,.35)}
+#hero-media-wrap{
+  position:absolute;z-index:2;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  border-radius:18px;overflow:hidden;
+  box-shadow:0 0 60px rgba(0,0,0,.45);
+  transition:width .05s linear,height .05s linear;
+}
+#hero-media-wrap img{width:100%;height:100%;object-fit:cover}
+#hero-media-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,.45);
+  border-radius:18px;transition:opacity .2s;pointer-events:none;
+}
+/* Splitting title text */
+.hero-title-wrap{
+  position:absolute;z-index:5;display:flex;flex-direction:column;
+  align-items:center;gap:8px;pointer-events:none;
+  top:50%;left:50%;transform:translate(-50%,-50%);width:100%;
+}
+.hero-title-line{
+  font-family:var(--font-display);font-size:clamp(42px,7vw,88px);
+  font-weight:700;color:#ddd8cc;white-space:nowrap;
+  transition:transform .05s linear;
+  text-shadow:0 4px 30px rgba(0,0,0,.5);
+}
+.hero-subtitle{
+  font-size:clamp(13px,1.8vw,16px);color:rgba(221,216,204,.7);
+  letter-spacing:2px;font-weight:400;
+  transition:transform .05s linear;text-transform:uppercase;
+}
+.hero-scroll-hint{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;
+  opacity:.7;transition:opacity .4s;
+}
+.hero-scroll-hint span{font-size:11px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase}
+.scroll-arrow{
+  width:20px;height:20px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);
+  transform:rotate(45deg);animation:bounce-arrow 2s ease infinite;
+}
+@keyframes bounce-arrow{0%,100%{transform:rotate(45deg) translate(0,0)}50%{transform:rotate(45deg) translate(4px,4px)}}
+
+/* ══════════════════════════════════════════
+   CONTENT AFTER HERO EXPAND
+   ══════════════════════════════════════════ */
+#main-content{
+  opacity:0;transform:translateY(40px);
+  transition:opacity .8s ease .1s,transform .8s ease .1s;
+  pointer-events:none;
+}
+#main-content.show{opacity:1;transform:translateY(0);pointer-events:all}
+
+/* ══════════════════════════════════════════
+   MARQUEE
+   ══════════════════════════════════════════ */
+.marquee-wrap{
+  border-top:1px solid rgba(201,168,76,.08);border-bottom:1px solid rgba(201,168,76,.08);
+  padding:18px 0;overflow:hidden;
+}
+.marquee-track{
+  display:flex;gap:56px;white-space:nowrap;width:max-content;
+  animation:marquee 22s linear infinite;
+}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{display:flex;align-items:center;gap:18px;font-size:13px;letter-spacing:3px;color:var(--text-dim);font-weight:400}
+.marquee-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;opacity:.5}
+
+/* ══════════════════════════════════════════
+   SECTION HEADERS
+   ══════════════════════════════════════════ */
+.section-label{
+  font-size:12px;letter-spacing:3px;font-weight:600;color:var(--gold);
+  text-transform:uppercase;margin-bottom:12px;
+}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(30px,4.2vw,52px);
+  font-weight:700;line-height:1.15;margin-bottom:16px;
+}
+.divider{width:56px;height:2px;margin:0 auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* ══════════════════════════════════════════
+   SERVICES
+   ══════════════════════════════════════════ */
+.services-section{padding:110px 0}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.service-card{
+  background:var(--bg-card);border:1px solid rgba(255,255,255,.05);
+  border-radius:var(--radius);overflow:hidden;
+  transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s;
+}
+.service-card:hover{transform:translateY(-10px);box-shadow:0 28px 56px rgba(0,0,0,.35)}
+.service-img{height:210px;overflow:hidden;position:relative}
+.service-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.service-card:hover .service-img img{transform:scale(1.08)}
+.service-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 40%,rgba(6,6,9,.75));
+}
+.service-icon{
+  position:absolute;top:16px;left:16px;z-index:2;
+  width:42px;height:42px;border-radius:12px;
+  background:rgba(6,6,9,.55);backdrop-filter:blur(8px);
+  border:1px solid rgba(201,168,76,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;color:var(--gold);
+}
+.service-body{padding:26px 24px 28px}
+.service-body h3{font-size:19px;font-weight:600;margin-bottom:10px}
+.service-body p{font-size:14px;line-height:1.7;color:var(--text-muted)}
+
+/* ══════════════════════════════════════════
+   PRICING  (from Pricing component)
+   ══════════════════════════════════════════ */
+.pricing-section{
+  padding:110px 0;position:relative;
+  background:linear-gradient(180deg,rgba(201,168,76,.025) 0%,transparent 100%);
+}
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  margin-top:56px;align-items:end;perspective:1200px;
+}
+.pricing-card{
+  background:var(--bg-card);border:1px solid rgba(255,255,255,.05);
+  border-radius:var(--radius);padding:38px 32px;position:relative;
+  display:flex;flex-direction:column;
+  transition:transform .7s cubic-bezier(.34,1.56,.64,1),box-shadow .6s,background .4s;
+  transform-origin:center bottom;
+}
+/* Side cards — perspective-skewed & smaller */
+.pricing-card.side-left{
+  transform:scale(.92) translateX(24px) rotateY(3deg);z-index:0;
+  transform-origin:right center;margin-top:28px;
+}
+.pricing-card.side-right{
+  transform:scale(.92) translateX(-24px) rotateY(-3deg);z-index:0;
+  transform-origin:left center;margin-top:28px;
+}
+.pricing-card.center{
+  z-index:10;transform:scale(1) translateY(-18px);
+  border:1.5px solid rgba(201,168,76,.35);
+  box-shadow:0 24px 48px rgba(201,168,76,.06);
+}
+.pricing-card:hover{background:rgba(255,255,255,.04)}
+.pricing-card.side-left:hover{transform:scale(.95) translateX(12px) rotateY(1deg)}
+.pricing-card.side-right:hover{transform:scale(.95) translateX(-12px) rotateY(-1deg)}
+.pricing-card.center:hover{transform:scale(1.02) translateY(-22px);box-shadow:0 32px 64px rgba(201,168,76,.1)}
+
+.pricing-tag{
+  position:absolute;top:-1px;right:28px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--bg);font-size:11px;font-weight:700;padding:5px 16px;
+  border-radius:0 0 10px 10px;letter-spacing:.5px;
+}
+.pricing-name{font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
+.pricing-from{font-size:13px;color:var(--text-dim);font-weight:400;margin-bottom:4px}
+.pricing-price{
+  font-family:var(--font-display);font-size:56px;font-weight:700;line-height:1;margin-bottom:24px;
+  display:flex;align-items:baseline;gap:6px;
+}
+.pricing-price .currency{font-size:22px;color:var(--text-dim)}
+.pricing-features{list-style:none;flex:1}
+.pricing-features li{
+  display:flex;align-items:flex-start;gap:12px;padding:11px 0;
+  border-bottom:1px solid rgba(255,255,255,.04);
+  font-size:14px;color:var(--text-muted);line-height:1.5;
+}
+.pricing-features li:last-child{border-bottom:none}
+.pricing-check{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;margin-top:2px;
+}
+.pricing-card .pricing-cta{margin-top:28px;text-align:center;display:block;width:100%}
+
+/* ═══════════════════════════════════════
+   SHIMMER on cards
+   ═══════════════════════════════════════ */
+.shimmer{
+  background-image:linear-gradient(110deg,transparent 33%,rgba(201,168,76,.07) 50%,transparent 67%);
+  background-size:300% 100%;animation:shimmer 4s infinite;
+}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ══════════════════════════════════════════
+   REVIEWS
+   ══════════════════════════════════════════ */
+.reviews-section{padding:110px 0}
+.review-main{
+  max-width:700px;margin:48px auto 0;text-align:center;position:relative;
+  background:var(--bg-card);border:1px solid rgba(255,255,255,.05);
+  border-radius:24px;padding:52px 44px 44px;
+}
+.review-quote{font-family:var(--font-display);font-size:68px;line-height:1;color:var(--gold);opacity:.25;margin-bottom:-10px}
+.review-text{
+  font-size:17px;line-height:1.8;color:#c8c4bc;font-style:italic;
+  min-height:100px;transition:opacity .45s;max-width:540px;margin:0 auto;
+}
+.review-stars{color:var(--gold);font-size:16px;letter-spacing:3px;margin-top:24px}
+.review-author{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+.review-avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:var(--bg);
+}
+.review-meta{text-align:left}
+.review-name{font-weight:600;font-size:15px}
+.review-date{font-size:12px;color:var(--text-dim)}
+.review-dots{display:flex;gap:8px;justify-content:center;margin-top:30px}
+.review-dot{
+  width:10px;height:10px;border-radius:10px;cursor:pointer;
+  background:rgba(255,255,255,.1);transition:all .35s;
+}
+.review-dot.active{width:30px;background:var(--gold)}
+
+/* Review cards grid */
+.review-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.review-card{
+  background:var(--bg-card);border:1px solid rgba(255,255,255,.04);
+  border-radius:16px;padding:20px;cursor:pointer;
+  transition:all .35s;
+}
+.review-card.active{background:rgba(201,168,76,.06);border-color:rgba(201,168,76,.2)}
+.review-card:hover{border-color:rgba(201,168,76,.15)}
+.review-card-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.review-card-avatar{
+  width:30px;height:30px;border-radius:50%;font-size:11px;font-weight:700;
+  background:rgba(201,168,76,.12);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+}
+.review-card-name{font-size:13px;font-weight:600}
+.review-card-date{font-size:11px;color:var(--text-dim)}
+.review-card-text{
+  font-size:13px;color:var(--text-muted);line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+
+/* ══════════════════════════════════════════
+   QUALITY / BEFORE-AFTER SECTION
+   ══════════════════════════════════════════ */
+.quality-section{
+  padding:100px 0;
+  background:linear-gradient(180deg,transparent,rgba(201,168,76,.03),transparent);
+}
+.quality-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.quality-img-wrap{
+  position:relative;border-radius:24px;overflow:hidden;height:420px;
+  border:1px solid rgba(255,255,255,.05);
+}
+.quality-img-wrap img{width:100%;height:100%;object-fit:cover}
+.quality-img-wrap::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(6,6,9,.25),rgba(6,6,9,.55));
+}
+.quality-badge{
+  position:absolute;bottom:20px;left:20px;z-index:2;
+  background:rgba(6,6,9,.7);backdrop-filter:blur(12px);
+  border-radius:12px;padding:10px 18px;font-size:13px;font-weight:600;
+  border:1px solid rgba(201,168,76,.18);
+}
+.quality-icons{display:flex;gap:28px;margin-top:36px}
+.quality-icon{display:flex;flex-direction:column;align-items:center;gap:8px}
+.quality-icon-box{
+  width:50px;height:50px;border-radius:14px;
+  background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.12);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.quality-icon span{font-size:11px;color:var(--text-dim);font-weight:500}
+
+/* ══════════════════════════════════════════
+   CTA / CONTACT
+   ══════════════════════════════════════════ */
+.cta-section{padding:80px 0 110px}
+.cta-box{
+  border-radius:28px;padding:64px 48px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(201,168,76,.05),rgba(100,80,200,.03));
+  border:1px solid rgba(201,168,76,.12);text-align:center;
+}
+.cta-box::before{
+  content:'';position:absolute;top:-100px;right:-100px;width:350px;height:350px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,168,76,.08),transparent 70%);
+}
+.cta-box::after{
+  content:'';position:absolute;bottom:-80px;left:-80px;width:250px;height:250px;border-radius:50%;
+  background:radial-gradient(circle,rgba(100,80,200,.06),transparent 70%);
+}
+.cta-inner{position:relative;z-index:2}
+.cta-hours{display:flex;justify-content:center;gap:44px;margin-top:40px;flex-wrap:wrap}
+.cta-hour{text-align:center}
+.cta-hour-label{font-size:12px;color:var(--text-dim);font-weight:500;letter-spacing:.4px;margin-bottom:4px}
+.cta-hour-value{font-size:15px;font-weight:600}
+
+/* ══════════════════════════════════════════
+   STATS ROW
+   ══════════════════════════════════════════ */
+.stats-row{display:flex;gap:48px;margin-top:48px}
+.stat-item .stat-val{font-size:30px;font-weight:700;color:var(--gold)}
+.stat-item .stat-label{font-size:11px;color:var(--text-dim);font-weight:500;margin-top:4px;letter-spacing:.5px}
+
+/* ══════════════════════════════════════════
+   PROMO BADGE  (floating)
+   ══════════════════════════════════════════ */
+.float-badge{
+  position:absolute;z-index:6;
+  background:rgba(6,6,9,.82);backdrop-filter:blur(14px);
+  border:1px solid rgba(201,168,76,.18);border-radius:16px;padding:14px 20px;
+  display:flex;align-items:center;gap:12px;
+  animation:float 6s ease-in-out infinite 1.5s;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.float-badge-icon{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-dark));
+  display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--bg);
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════════ */
+footer{
+  border-top:1px solid rgba(255,255,255,.05);padding:38px 24px;
+  max-width:var(--max-w);margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+}
+footer .footer-copy{font-size:12px;color:var(--text-dim)}
+.footer-socials{display:flex;gap:20px}
+.footer-socials a{font-size:12px;color:var(--text-dim);transition:color .3s}
+.footer-socials a:hover{color:var(--gold)}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════ */
+@media(max-width:900px){
+  .services-grid,.pricing-grid{grid-template-columns:1fr}
+  .pricing-card.side-left,.pricing-card.side-right{transform:scale(1) translateX(0) rotateY(0);margin-top:0}
+  .pricing-card.center{transform:scale(1) translateY(0)}
+  .pricing-card.side-left:hover,.pricing-card.side-right:hover{transform:scale(1.01)}
+  .pricing-card.center:hover{transform:scale(1.02)}
+  .pricing-grid{gap:20px}
+  .quality-grid{grid-template-columns:1fr;text-align:center}
+  .quality-icons{justify-content:center}
+  .quality-img-wrap{height:280px}
+  .review-cards{grid-template-columns:1fr 1fr}
+  .stats-row{gap:28px;flex-wrap:wrap}
+  .nav-links a:not(.btn-gold){display:none}
+  .hero-title-line{font-size:clamp(32px,8vw,52px)!important}
+  .cta-hours{gap:24px}
+}
+@media(max-width:600px){
+  .review-cards{grid-template-columns:1fr}
+  .review-main{padding:36px 24px 32px}
+  .cta-box{padding:44px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">S</div>
+      <span class="logo-text">Shine<span class="gold">&</span>Go</span>
+    </a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#formules">Formules</a>
+      <a href="#avis">Avis</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:+33766804820" class="btn-gold">07 66 80 48 20</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════ SCROLL-EXPAND HERO ═══════════════ -->
+<section id="hero">
+  <div id="hero-bg"></div>
+
+  <div id="hero-media-wrap">
+    <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=1400&q=85" alt="Detailing automobile ShineAndGo">
+    <div id="hero-media-overlay"></div>
+  </div>
+
+  <div class="hero-title-wrap" id="hero-titles">
+    <span class="hero-subtitle" id="hero-sub-top" style="transform:translateX(0)">Nettoyage automobile à domicile</span>
+    <span class="hero-title-line" id="hero-word1" style="transform:translateX(0)">Shine</span>
+    <span class="hero-title-line gold" id="hero-word2" style="transform:translateX(0)">&Go</span>
+    <span class="hero-subtitle" id="hero-sub-bottom" style="transform:translateX(0)">Loiret (45) — L'éclat à votre porte</span>
+  </div>
+
+  <div class="hero-scroll-hint" id="hero-hint">
+    <span>Scrollez pour découvrir</span>
+    <div class="scroll-arrow"></div>
+  </div>
+
+  <!-- Floating promo badge -->
+  <div class="float-badge" style="bottom:120px;right:8%">
+    <div class="float-badge-icon">✓</div>
+    <div>
+      <div style="font-size:13px;font-weight:600">-10% offert</div>
+      <div style="font-size:11px;color:var(--text-dim)">1ère prestation</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MAIN CONTENT (revealed after scroll expand) ═══════════════ -->
+<div id="main-content">
+
+<!-- ═══════════════ MARQUEE ═══════════════ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">DETAILING <span class="marquee-dot"></span></span>
+    <span class="marquee-item">NETTOYAGE <span class="marquee-dot"></span></span>
+    <span class="marquee-item">À DOMICILE <span class="marquee-dot"></span></span>
+    <span class="marquee-item">LOIRET 45 <span class="marquee-dot"></span></span>
+    <span class="marquee-item">INTÉRIEUR <span class="marquee-dot"></span></span>
+    <span class="marquee-item">EXTÉRIEUR <span class="marquee-dot"></span></span>
+    <span class="marquee-item">PRESTIGE <span class="marquee-dot"></span></span>
+    <span class="marquee-item">PROFESSIONNEL <span class="marquee-dot"></span></span>
+    <span class="marquee-item">DETAILING <span class="marquee-dot"></span></span>
+    <span class="marquee-item">NETTOYAGE <span class="marquee-dot"></span></span>
+    <span class="marquee-item">À DOMICILE <span class="marquee-dot"></span></span>
+    <span class="marquee-item">LOIRET 45 <span class="marquee-dot"></span></span>
+    <span class="marquee-item">INTÉRIEUR <span class="marquee-dot"></span></span>
+    <span class="marquee-item">EXTÉRIEUR <span class="marquee-dot"></span></span>
+    <span class="marquee-item">PRESTIGE <span class="marquee-dot"></span></span>
+    <span class="marquee-item">PROFESSIONNEL <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section class="services-section" id="services">
+  <div class="container" style="text-align:center">
+    <div class="reveal">
+      <div class="section-label">Ce que nous faisons</div>
+      <h2 class="section-title">Nos prestations <span class="gold">phares</span></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal d1 shimmer">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?w=600&q=80" alt="Nettoyage intérieur complet">
+          <div class="service-icon">✦</div>
+        </div>
+        <div class="service-body">
+          <h3>Nettoyage Intérieur</h3>
+          <p>On redonne vie à l'habitacle de votre véhicule. Du tableau de bord aux tapis, une sensation de neuf garantie.</p>
+        </div>
+      </div>
+      <div class="service-card reveal d2 shimmer">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?w=600&q=80" alt="Detailing automobile">
+          <div class="service-icon">◆</div>
+        </div>
+        <div class="service-body">
+          <h3>Detailing Automobile</h3>
+          <p>Remise à neuf complète, intérieur comme extérieur. Formules Basic, Premium et Prestige adaptées à vos besoins.</p>
+        </div>
+      </div>
+      <div class="service-card reveal d3 shimmer">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=600&q=80" alt="Service à domicile">
+          <div class="service-icon">●</div>
+        </div>
+        <div class="service-body">
+          <h3>Service à Domicile</h3>
+          <p>On vient directement chez vous, partout dans le Loiret (45). Zéro contrainte de déplacement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PRICING ═══════════════ -->
+<section class="pricing-section" id="formules">
+  <div class="container" style="text-align:center">
+    <div class="reveal">
+      <div class="section-label">Tarifs</div>
+      <h2 class="section-title">Nos formules <span class="gold">sur mesure</span></h2>
+      <div class="divider"></div>
+      <p style="color:var(--text-muted);margin-top:18px;font-size:15px;max-width:520px;margin-left:auto;margin-right:auto">
+        Service à domicile inclus dans le Loiret (45). Tarifs indicatifs — contactez-nous pour un devis personnalisé.
+      </p>
+    </div>
+
+    <div class="pricing-grid" id="pricing-grid">
+      <!-- BASIC -->
+      <div class="pricing-card side-left reveal d1 shimmer">
+        <div class="pricing-name" style="color:#8a9aac">Basic</div>
+        <div class="pricing-from">à partir de</div>
+        <div class="pricing-price"><span class="price-num" data-target="40">0</span><span class="currency">€</span></div>
+        <ul class="pricing-features">
+          <li><span class="pricing-check" style="background:rgba(138,154,172,.12);color:#8a9aac">✓</span> Aspiration complète</li>
+          <li><span class="pricing-check" style="background:rgba(138,154,172,.12);color:#8a9aac">✓</span> Nettoyage des plastiques</li>
+          <li><span class="pricing-check" style="background:rgba(138,154,172,.12);color:#8a9aac">✓</span> Nettoyage des vitres</li>
+          <li><span class="pricing-check" style="background:rgba(138,154,172,.12);color:#8a9aac">✓</span> Propreté au quotidien</li>
+        </ul>
+        <a href="#contact" class="btn-outline pricing-cta">Choisir Basic</a>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="pricing-card center reveal d2 shimmer">
+        <div class="pricing-tag">★ Populaire</div>
+        <div class="pricing-name" style="color:var(--gold)">Premium</div>
+        <div class="pricing-from">à partir de</div>
+        <div class="pricing-price"><span class="price-num" data-target="60">0</span><span class="currency">€</span></div>
+        <ul class="pricing-features">
+          <li><span class="pricing-check" style="background:rgba(201,168,76,.12);color:var(--gold)">✓</span> Aspiration complète et détaillée</li>
+          <li><span class="pricing-check" style="background:rgba(201,168,76,.12);color:var(--gold)">✓</span> Nettoyage soigné des plastiques</li>
+          <li><span class="pricing-check" style="background:rgba(201,168,76,.12);color:var(--gold)">✓</span> Shampouinage des tapis</li>
+          <li><span class="pricing-check" style="background:rgba(201,168,76,.12);color:var(--gold)">✓</span> Fraîcheur de l'habitacle restaurée</li>
+        </ul>
+        <a href="#contact" class="btn-gold pricing-cta">Choisir Premium</a>
+      </div>
+
+      <!-- PRESTIGE -->
+      <div class="pricing-card side-right reveal d3 shimmer">
+        <div class="pricing-tag" style="background:linear-gradient(135deg,#a78bfa,#7c5fd6)">Haut de gamme</div>
+        <div class="pricing-name" style="color:#a78bfa">Prestige</div>
+        <div class="pricing-from">à partir de</div>
+        <div class="pricing-price"><span class="price-num" data-target="80">0</span><span class="currency">€</span></div>
+        <ul class="pricing-features">
+          <li><span class="pricing-check" style="background:rgba(167,139,250,.12);color:#a78bfa">✓</span> Shampouinage tapis &amp; sièges</li>
+          <li><span class="pricing-check" style="background:rgba(167,139,250,.12);color:#a78bfa">✓</span> Traitement des cuirs</li>
+          <li><span class="pricing-check" style="background:rgba(167,139,250,.12);color:#a78bfa">✓</span> Protection des plastiques</li>
+          <li><span class="pricing-check" style="background:rgba(167,139,250,.12);color:#a78bfa">✓</span> Vitres impeccables — comme neuf</li>
+        </ul>
+        <a href="#contact" class="btn-outline pricing-cta" style="border-color:rgba(167,139,250,.35);color:#a78bfa">Choisir Prestige</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ REVIEWS ═══════════════ -->
+<section class="reviews-section" id="avis">
+  <div class="container" style="text-align:center">
+    <div class="reveal">
+      <div class="section-label">Témoignages</div>
+      <h2 class="section-title">Ce que disent <span class="gold">nos clients</span></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="review-main reveal d1">
+      <div class="review-quote">"</div>
+      <p class="review-text" id="review-text">Travail impeccable ! Il a nettoyé en profondeur le coffre, la banquette arrière, les tapis arrière, ainsi que le siège passager avant et les tapis. Tout est redevenu comme neuf !</p>
+      <div class="review-stars" id="review-stars">★★★★★</div>
+      <div class="review-author">
+        <div class="review-avatar" id="review-avatar">SL</div>
+        <div class="review-meta">
+          <div class="review-name" id="review-name">Sarah Lebrault</div>
+          <div class="review-date" id="review-date-el">Avis Google · il y a 4 mois</div>
+        </div>
+      </div>
+      <div class="review-dots" id="review-dots">
+        <div class="review-dot active" data-i="0"></div>
+        <div class="review-dot" data-i="1"></div>
+        <div class="review-dot" data-i="2"></div>
+        <div class="review-dot" data-i="3"></div>
+      </div>
+    </div>
+
+    <div class="review-cards reveal d2">
+      <div class="review-card active" data-i="0">
+        <div class="review-card-head">
+          <div class="review-card-avatar">SL</div>
+          <div><div class="review-card-name">Sarah Lebrault</div><div class="review-card-date">il y a 4 mois</div></div>
+          <span style="margin-left:auto;color:var(--gold);font-size:12px;letter-spacing:2px">★★★★★</span>
+        </div>
+        <div class="review-card-text">Travail impeccable ! Il a nettoyé en profondeur le coffre, la banquette arrière, les tapis…</div>
+      </div>
+      <div class="review-card" data-i="1">
+        <div class="review-card-head">
+          <div class="review-card-avatar">SF</div>
+          <div><div class="review-card-name">Sarah Foglia</div><div class="review-card-date">il y a 7 mois</div></div>
+          <span style="margin-left:auto;color:var(--gold);font-size:12px;letter-spacing:2px">★★★★★</span>
+        </div>
+        <div class="review-card-text">Un service impeccable ! Ma voiture n'a jamais été aussi propre à l'intérieur…</div>
+      </div>
+      <div class="review-card" data-i="2">
+        <div class="review-card-head">
+          <div class="review-card-avatar">SC</div>
+          <div><div class="review-card-name">Sewko Compte</div><div class="review-card-date">il y a 2 mois</div></div>
+          <span style="margin-left:auto;color:var(--gold);font-size:12px;letter-spacing:2px">★★★★★</span>
+        </div>
+        <div class="review-card-text">Service au top du début à la fin ! Cette entreprise a complètement redonné vie…</div>
+      </div>
+      <div class="review-card" data-i="3">
+        <div class="review-card-head">
+          <div class="review-card-avatar">ES</div>
+          <div><div class="review-card-name">Evan Sutra</div><div class="review-card-date">il y a 1 mois</div></div>
+          <span style="margin-left:auto;color:var(--gold);font-size:12px;letter-spacing:2px">★★★★★</span>
+        </div>
+        <div class="review-card-text">Excellent travail, véhicule comme neuf. Ponctuel, professionnel et résultat bluffant.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ QUALITY ═══════════════ -->
+<section class="quality-section">
+  <div class="container">
+    <div class="quality-grid">
+      <div class="quality-img-wrap reveal-left">
+        <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=800&q=80" alt="Résultat detailing ShineAndGo">
+        <div class="quality-badge"><span class="gold">★</span> Résultat garanti</div>
+      </div>
+      <div class="reveal-right">
+        <div class="section-label">Qualité visible</div>
+        <h2 class="section-title" style="font-size:clamp(26px,3.5vw,42px)">Des résultats qui<br>parlent d'eux-mêmes</h2>
+        <p style="font-size:15px;line-height:1.75;color:var(--text-muted);max-width:460px;margin-top:18px">
+          Nos clients sont nos meilleurs ambassadeurs. Chaque véhicule est traité avec la plus grande attention.
+          Techniques adaptées, produits professionnels, résultat bluffant et durable.
+        </p>
+        <div class="quality-icons">
+          <div class="quality-icon"><div class="quality-icon-box">⏱</div><span>Ponctualité</span></div>
+          <div class="quality-icon"><div class="quality-icon-box">🧤</div><span>Soin du détail</span></div>
+          <div class="quality-icon"><div class="quality-icon-box">🏠</div><span>À domicile</span></div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-val"><span class="countup" data-target="200">0</span>+</div>
+            <div class="stat-label">Véhicules nettoyés</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val"><span class="countup" data-target="5">0</span>/5</div>
+            <div class="stat-label">Note Google</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val"><span class="countup" data-target="100">0</span>%</div>
+            <div class="stat-label">Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA / CONTACT ═══════════════ -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="cta-inner">
+        <h2 class="section-title" style="font-size:clamp(28px,3.8vw,46px)">Prêt à redonner de l'éclat<br>à votre véhicule<span class="gold"> ?</span></h2>
+        <p style="color:var(--text-muted);font-size:16px;max-width:500px;margin:16px auto 36px">
+          Contactez-nous pour un devis gratuit. Service disponible du lundi au samedi dans tout le Loiret.
+        </p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+          <a href="tel:+33766804820" class="btn-gold" style="font-size:16px;padding:16px 42px">📞 07 66 80 48 20</a>
+          <a href="mailto:shineandgo45@gmail.com" class="btn-outline" style="font-size:14px">✉ shineandgo45@gmail.com</a>
+        </div>
+        <div class="cta-hours">
+          <div class="cta-hour"><div class="cta-hour-label">Lun — Ven</div><div class="cta-hour-value">7h30 – 19h</div></div>
+          <div class="cta-hour"><div class="cta-hour-label">Samedi</div><div class="cta-hour-value">7h30 – 18h</div></div>
+          <div class="cta-hour"><div class="cta-hour-label">Dimanche</div><div class="cta-hour-value">Fermé</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /main-content -->
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <a href="#" class="logo" style="gap:8px">
+    <div class="logo-icon" style="width:26px;height:26px;font-size:12px">S</div>
+    <span class="logo-text" style="font-size:16px">Shine<span class="gold">&</span>Go</span>
+  </a>
+  <div class="footer-copy">© 2026 ShineAndGo — Nettoyage automobile à domicile, Loiret (45)</div>
+  <div class="footer-socials">
+    <a href="https://facebook.com/ShineAndGo" target="_blank">Facebook</a>
+    <a href="https://instagram.com/shineandgo45" target="_blank">Instagram</a>
+    <a href="https://tiktok.com/@shineandgo45" target="_blank">TikTok</a>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+     ═══════════════════════════════════════════ -->
+<script>
+(() => {
+  /* ────────────────────────────────────────
+     SCROLL-EXPAND HERO (inspired by ScrollExpandMedia)
+     ──────────────────────────────────────── */
+  let scrollProgress = 0;
+  let mediaFullyExpanded = false;
+  let touchStartY = 0;
+  const isMobile = () => window.innerWidth < 768;
+
+  const heroEl = document.getElementById('hero');
+  const heroBg = document.getElementById('hero-bg');
+  const mediaWrap = document.getElementById('hero-media-wrap');
+  const overlay = document.getElementById('hero-media-overlay');
+  const word1 = document.getElementById('hero-word1');
+  const word2 = document.getElementById('hero-word2');
+  const subTop = document.getElementById('hero-sub-top');
+  const subBottom = document.getElementById('hero-sub-bottom');
+  const hint = document.getElementById('hero-hint');
+  const mainContent = document.getElementById('main-content');
+
+  function updateHero() {
+    const mob = isMobile();
+    const w = 280 + scrollProgress * (mob ? 700 : 1300);
+    const h = 360 + scrollProgress * (mob ? 240 : 440);
+    const tx = scrollProgress * (mob ? 200 : 160);
+
+    mediaWrap.style.width = Math.min(w, window.innerWidth * .96) + 'px';
+    mediaWrap.style.height = Math.min(h, window.innerHeight * .88) + 'px';
+    mediaWrap.style.borderRadius = (18 - scrollProgress * 18) + 'px';
+
+    overlay.style.opacity = Math.max(0, .5 - scrollProgress * .4);
+    heroBg.style.opacity = 1 - scrollProgress;
+
+    word1.style.transform = `translateX(-${tx}vw)`;
+    word2.style.transform = `translateX(${tx}vw)`;
+    subTop.style.transform = `translateX(-${tx * .7}vw)`;
+    subBottom.style.transform = `translateX(${tx * .7}vw)`;
+
+    hint.style.opacity = Math.max(0, 1 - scrollProgress * 4);
+
+    if (scrollProgress >= 1 && !mediaFullyExpanded) {
+      mediaFullyExpanded = true;
+      mainContent.classList.add('show');
+      document.body.style.overflow = '';
+    }
+    if (scrollProgress < 1 && mediaFullyExpanded) {
+      mediaFullyExpanded = false;
+      mainContent.classList.remove('show');
+    }
+  }
+
+  function onWheel(e) {
+    if (mediaFullyExpanded) {
+      if (e.deltaY < 0 && window.scrollY <= 5) {
+        mediaFullyExpanded = false;
+        scrollProgress = .98;
+        mainContent.classList.remove('show');
+        window.scrollTo(0, 0);
+        e.preventDefault();
+        updateHero();
+      }
+      return;
+    }
+    e.preventDefault();
+    scrollProgress = Math.min(Math.max(scrollProgress + e.deltaY * .0008, 0), 1);
+    updateHero();
+  }
+
+  function onTouchStart(e) { touchStartY = e.touches[0].clientY; }
+  function onTouchMove(e) {
+    if (!touchStartY) return;
+    const dy = touchStartY - e.touches[0].clientY;
+    if (mediaFullyExpanded) {
+      if (dy < -20 && window.scrollY <= 5) {
+        mediaFullyExpanded = false;
+        scrollProgress = .98;
+        mainContent.classList.remove('show');
+        window.scrollTo(0, 0);
+        e.preventDefault();
+        updateHero();
+      }
+      touchStartY = e.touches[0].clientY;
+      return;
+    }
+    e.preventDefault();
+    const factor = dy < 0 ? .007 : .004;
+    scrollProgress = Math.min(Math.max(scrollProgress + dy * factor, 0), 1);
+    touchStartY = e.touches[0].clientY;
+    updateHero();
+  }
+  function onTouchEnd() { touchStartY = 0; }
+
+  function onScroll() {
+    if (!mediaFullyExpanded) window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('wheel', onWheel, { passive: false });
+  window.addEventListener('touchstart', onTouchStart, { passive: false });
+  window.addEventListener('touchmove', onTouchMove, { passive: false });
+  window.addEventListener('touchend', onTouchEnd);
+  window.addEventListener('scroll', onScroll);
+  updateHero();
+
+  /* ────────────────────────────────────────
+     NAVBAR SCROLL CLASS
+     ──────────────────────────────────────── */
+  const navbar = document.getElementById('navbar');
+  const navObs = () => {
+    if (mediaFullyExpanded && window.scrollY > 30) navbar.classList.add('scrolled');
+    else if (scrollProgress > .3) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+    requestAnimationFrame(navObs);
+  };
+  navObs();
+
+  /* ────────────────────────────────────────
+     REVEAL ON SCROLL (IntersectionObserver)
+     ──────────────────────────────────────── */
+  const revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: .12 });
+  revealEls.forEach(el => revealObs.observe(el));
+
+  /* ────────────────────────────────────────
+     COUNT-UP ANIMATION
+     ──────────────────────────────────────── */
+  const countEls = document.querySelectorAll('.countup');
+  const countObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting || e.target.dataset.done) return;
+      e.target.dataset.done = '1';
+      const target = +e.target.dataset.target;
+      const dur = 1500;
+      let start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / dur, 1);
+        e.target.textContent = Math.round(p * target);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: .3 });
+  countEls.forEach(el => countObs.observe(el));
+
+  /* ── Price count-up too ── */
+  const priceEls = document.querySelectorAll('.price-num');
+  const priceObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting || e.target.dataset.done) return;
+      e.target.dataset.done = '1';
+      const target = +e.target.dataset.target;
+      const dur = 1200;
+      let start = null;
+      function step(ts) {
+        if (!start) start = ts;
+        const p = Math.min((ts - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        e.target.textContent = Math.round(ease * target);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, { threshold: .3 });
+  priceEls.forEach(el => priceObs.observe(el));
+
+  /* ────────────────────────────────────────
+     REVIEWS CAROUSEL
+     ──────────────────────────────────────── */
+  const reviewsData = [
+    { name:'Sarah Lebrault', avatar:'SL', text:"Travail impeccable ! Il a nettoyé en profondeur le coffre, la banquette arrière, les tapis arrière, ainsi que le siège passager avant et les tapis. Tout est redevenu comme neuf !", date:'il y a 4 mois' },
+    { name:'Sarah Foglia', avatar:'SF', text:"Un service impeccable ! Ma voiture n'a jamais été aussi propre à l'intérieur. Chaque détail a été soigneusement nettoyé, du tableau de bord aux sièges. On voit le professionnalisme.", date:'il y a 7 mois' },
+    { name:'Sewko Compte', avatar:'SC', text:"Service au top du début à la fin ! Cette entreprise a complètement redonné vie à l'intérieur de mon véhicule. Je recommande à 100%.", date:'il y a 2 mois' },
+    { name:'Evan Sutra', avatar:'ES', text:"Excellent travail, véhicule comme neuf. Ponctuel, professionnel et résultat bluffant. Je referai appel à ShineAndGo sans hésiter.", date:'il y a 1 mois' },
+  ];
+
+  let currentReview = 0;
+  const rText = document.getElementById('review-text');
+  const rAvatar = document.getElementById('review-avatar');
+  const rName = document.getElementById('review-name');
+  const rDate = document.getElementById('review-date-el');
+  const rDots = document.querySelectorAll('.review-dot');
+  const rCards = document.querySelectorAll('.review-card');
+
+  function setReview(i) {
+    currentReview = i;
+    const r = reviewsData[i];
+    rText.style.opacity = '0';
+    setTimeout(() => {
+      rText.textContent = r.text;
+      rAvatar.textContent = r.avatar;
+      rName.textContent = r.name;
+      rDate.textContent = 'Avis Google · ' + r.date;
+      rText.style.opacity = '1';
+    }, 250);
+    rDots.forEach((d, j) => d.classList.toggle('active', j === i));
+    rCards.forEach((c, j) => c.classList.toggle('active', j === i));
+  }
+
+  rDots.forEach(d => d.addEventListener('click', () => setReview(+d.dataset.i)));
+  rCards.forEach(c => c.addEventListener('click', () => setReview(+c.dataset.i)));
+
+  // Auto-rotate
+  setInterval(() => setReview((currentReview + 1) % reviewsData.length), 5500);
+
+})();
+</script>
+</body>
+</html>
